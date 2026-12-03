@@ -1,4 +1,6 @@
-# SetuTrace prototype
+# SatuTrace prototype
+
+[**Project and demo guide**](docs/PROJECT_GUIDE.md)
 
 ### Every record has a story. Make it explainable.
 
