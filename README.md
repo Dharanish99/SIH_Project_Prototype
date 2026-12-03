@@ -1,4 +1,6 @@
-# SetuTrace prototype
+# SatuTrace prototype
+
+[**Placement and demo guide**](docs/PLACEMENT_GUIDE.md)
 
 ### Every record has a story. Make it explainable.
 
