@@ -2,7 +2,7 @@
 
 [Hosted demo](https://setutrace-sih.vercel.app/) · [Local setup](../README.md#try-the-demo) · [Architecture](ARCHITECTURE.md)
 
-The demo follows one fictional student record from a reported discrepancy to a correction, an approved snapshot, and a limited verifier receipt. The hosted workspace asks for a privately shared judge code. Use a fresh local data directory to replay the workflow with the starting dataset.
+The demo follows one fictional student record from a reported discrepancy to a correction, an approved snapshot, and a limited verifier receipt. The hosted demo opens directly to the synthetic institution workspace. Use a fresh local data directory to replay the workflow with the starting dataset.
 
 ## Start with a finding
 

@@ -10,7 +10,7 @@ SetuTrace is a Smart India Hackathon 2026 prototype for explaining how student r
 
 ## Try the demo
 
-The hosted workspace opens with a judge-code screen. Use the [screenshot walkthrough](docs/DEMO_SCRIPT.md) for a self-guided tour, or start the local app with Node 24.x and npm.
+The hosted demo opens directly to the synthetic institution workspace. Use the [screenshot walkthrough](docs/DEMO_SCRIPT.md) for a self-guided tour, or start the local app with Node 24.x and npm.
 
 ```sh
 git clone https://github.com/Dharanish99/SIH_Project_Prototype.git
