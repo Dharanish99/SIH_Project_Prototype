@@ -1,28 +1,16 @@
-# SatuTrace prototype
+# SetuTrace
 
-[**Project and demo guide**](docs/PROJECT_GUIDE.md)
+SetuTrace is a Smart India Hackathon 2026 prototype for explaining how student records and reporting totals change. It sits alongside an institution's ERP. Staff can import an export, inspect evidence, record why a correction was made, and freeze the exact records used in a report. Students can share selected fields with a named verifier through a time-limited permission.
 
-### Every record has a story. Make it explainable.
+**SIH26263 · CodeRed Dominators · Synthetic student data**
 
-**SIH26263 · Student records, accountable corrections and controlled verification**
+[Hosted demo](https://setutrace-sih.vercel.app/) · [Screenshot walkthrough](docs/DEMO_SCRIPT.md) · [Architecture](docs/ARCHITECTURE.md) · [Research and design](https://github.com/Dharanish99/SIH_APAAR_Student_Verification)
 
-Submission prototype · React / TypeScript / Node 24 / SQLite · Synthetic data only
+![SetuTrace dashboard showing a synthetic CSE capacity finding and the source revision behind it](docs/screenshots/institution-overview.png)
 
-![SatuTrace institution dashboard](docs/screenshots/submission-overview.png)
+## Try the demo
 
-**[Three-minute demo](docs/DEMO_SCRIPT.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Tests and limitations](docs/VALIDATION.md)** · **[Team research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification)**
-
-## The problem we chose to solve
-
-A linked academic identity can still have a wrong enrolment record. Institutions need defensible counts, students need a correction route, and verifiers need a current answer with permission. Repeated uploads and unexplained mismatch flags do not resolve the underlying source error.
-
-SatuTrace works beside an institution's existing ERP: **import → explain → correct → approve → share**. It connects each count and disclosure to a specific source revision, preserves the reason for a correction, and withholds claims when permission or source evidence is no longer current.
-
-This is a synthetic demonstration aligned with SIH problem code SIH26263 as interpreted by the team. Consult the separate research repository for the supplied brief, source trail and outstanding official verification.
-
-## Run locally
-
-Use Node 24.x and npm. The demo requires no cloud account, Docker, Python or API key.
+The hosted workspace opens with a judge-code screen. Use the [screenshot walkthrough](docs/DEMO_SCRIPT.md) for a self-guided tour, or start the local app with Node 24.x and npm.
 
 ```sh
 git clone https://github.com/Dharanish99/SIH_Project_Prototype.git
@@ -32,56 +20,31 @@ npm run build
 npm start
 ```
 
-Open **http://127.0.0.1:4871**. On Windows, `START_DEMO.cmd` installs missing dependencies, builds and starts the app. Stop with Ctrl+C. For development use `npm run dev` and open **http://127.0.0.1:5178**.
+Open [localhost:4871](http://127.0.0.1:4871). On Windows, `START_DEMO.cmd` installs missing dependencies, builds, and starts the app. For development, run `npm run dev` and open [localhost:5178](http://127.0.0.1:5178). See [.env.example](.env.example) for optional settings.
 
-Optional settings are in [.env.example](.env.example). Local sign-in is simulated. A fresh checkout creates its fictional database and signing key under `data/`, which is ignored by Git. The hosted demo configuration is in the [Render Blueprint](render.yaml) and [Vercel configuration](vercel.json).
+## Follow one correction
 
-## What the judge can explore
+The fictional Aster Institute starts with **7 CSE records for 6 demo seats**. Meera's linked account evidence is present, while the ERP export lists CSE and her fictional admission letter says ECE. The student opens a case. An institution operator accepts the source correction with a reason. CSE moves to **6/6**, Meera becomes revision 2, and revision 1 stays in the record history.
 
-| Journey | Working implementation |
+| Workflow | What the prototype does |
 |---|---|
-| Import an ERP export | Preview CSV changes, commit atomically, detect stale versions and replay without duplicate effects |
-| Explain a finding | See capacity arithmetic and source disagreements; findings trigger review, never automatic rejection |
-| Correct the source | Student opens a case; institution records a decision and reason; both revisions remain |
-| Approve a report | Separate approver freezes exact rows, versions, findings and digest |
-| Share selected fields | Student grants a named verifier limited fields for a stated purpose and short expiry |
-| Verify current evidence | Server checks recipient, live permission, expiry, source revision, snapshot and Ed25519 signature |
-| Withdraw access | Revocation blocks later retrieval; a source change supersedes approval |
+| Import | Previews new, changed, and unchanged rows. Commits atomically, rejects stale source versions, and returns the original receipt on replay. |
+| Review | Shows the institution's claim, simulated account evidence, policy context, and the current source revision. A finding sends the record to human review. |
+| Approve | Freezes the exact rows, revisions, rule pack, and disclosed findings with a digest. A source change supersedes earlier approval. |
+| Share and verify | Checks the intended recipient, current permission, expiry, source revision, snapshot, and Ed25519 signature before returning permitted fields. Withdrawal blocks later retrieval.
 
-**Demo story:** Meera appears in CSE although her fictional admission letter says ECE. A reasoned correction changes CSE from **7/6 to 6/6**, preserves the earlier revision and carries the corrected programme into a reviewed snapshot and limited verifier assertion.
+## Engineering and validation
 
-## Project structure
+The app uses React, TypeScript, and Vite. Express handles the API and workflow checks. Node 24's SQLite module stores source revisions, cases, snapshots, and audit events.
 
-- `src/`, `server/`, `shared/`, `tests/`: application, API and tests.
-- `public/samples/`: fictional CSV fixture.
-- `docs/`: architecture, presenter notes, validation and screenshots.
-- `api/`, `deployment/`, `vercel.json`, `render.yaml`: hosting adapters and deployment configuration.
-
-Project research, policy analysis, source provenance, requirements and research mind maps live in the separate [SatuTrace research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification).
-
-## Stack and current limits
-
-React, TypeScript, Vite, Node 24, Express, SQLite and Ed25519. `npm run check` runs the build and 23 HTTP/database and proxy behavior tests.
-
-All records and identity providers are fictional. There is no APAAR/government API integration, official certificate issuance, production identity, compliance certification or measured field impact. Signatures establish integrity of the synthetic assertion, not the truth or legal status of an academic claim. See [validation](docs/VALIDATION.md) and [security boundaries](SECURITY.md).
-
-Node 24.x is required. The API defaults to http://127.0.0.1:4871; development UI uses port 5178. The root `.env` is optional. `DATA_DIR` resolves from the repository root and defaults to `data/`. Local mode requires a loopback address. Hosted mode requires an access code, explicit hosts and origins, and an absolute data directory. `DEMO_MODE=false` refuses startup until a real identity adapter exists.
-
-| Location | Responsibility |
+| Path | Responsibility |
 |---|---|
-| `src/` | Responsive React interface, persona walkthrough and report views |
-| `shared/contracts.ts` | Shared student/import types |
-| `server/app.ts` | Role-scoped workflows, transactions, corrections, snapshots and disclosure |
-| `server/database.ts` | Schema version, constraints and evidence guards |
-| `server/http.ts` | Headers, origin/host restrictions, request limits and structured errors |
-| `server/imports.ts` | Bounded CSV parsing, preview and spreadsheet-safe reports |
-| `server/signing.ts` | Synthetic Ed25519 issuer, key persistence and signatures |
-| `server/audit.ts` | Tenant-scoped retained event-chain verification |
-| `server/config.ts`, `server/index.ts` | Local configuration, static bundle and lifecycle |
-| `tests/` | Twenty-three HTTP/database and proxy behavioral tests |
-| `public/samples/` | Fictional input CSV |
-| `docs/` | Architecture, presenter notes, validation and screenshots |
+| [src/](src/) and [shared/](shared/) | Demo interface and shared contracts |
+| [server/app.ts](server/app.ts) and [server/database.ts](server/database.ts) | Role-scoped workflows, transactions, and schema guards |
+| [server/imports.ts](server/imports.ts), [server/signing.ts](server/signing.ts), and [server/audit.ts](server/audit.ts) | CSV staging, signed assertions, and audit-chain checks |
+| [tests/](tests/) and [CI](.github/workflows/ci.yml) | TypeScript build and HTTP, SQLite, and proxy behavior checks |
+| [vercel.json](vercel.json) and [render.yaml](render.yaml) | Deployment configuration |
 
-The app does not make government API requests. Fonts and icons are bundled. Source revisions and audit rows are guarded at the database layer, except the explicit operator demo reset. A machine administrator can still alter local storage. Private keys, sessions and database files must remain untracked.
+Run `npm run check` for the build and regression suite. See [validation history](docs/VALIDATION.md), [security boundaries](SECURITY.md), and [team attribution](TEAM.md).
 
-[Architecture](docs/ARCHITECTURE.md) · [API routes](server/app.ts) · [Validation](docs/VALIDATION.md) · [Security](SECURITY.md)
+All students, identities, provider responses, seat limits, and approvals in the demo are fictional. The prototype uses a synthetic issuer and simulated sign-in. A live pilot would require authorized provider access, institutional identity, approved policy rules, and operational validation.

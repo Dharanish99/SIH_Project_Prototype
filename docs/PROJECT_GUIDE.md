@@ -1,13 +1,9 @@
-# SatuTrace
-A synthetic student-record verification prototype for institutions that need to inspect, correct and share evidence about a record after an import. React and Vite provide the browser UI. Express, Node 24 and SQLite own the workflow and audit data.
-## Demonstration
-1. Open the local app at http://127.0.0.1:4871 and start a demo session.
-2. Preview a synthetic CSV import and inspect errors and duplicates before commit.
-3. Correct a seeded record, review its versions, and generate a snapshot. Inspect the evidence shared through an expiring assertion and how revocation affects access.
-4. Repeat with another demo role to compare access boundaries.
-## Setup and checks
-Use Node 24.x. From the root run `npm ci` and `npm run check`. Start the built app with `npm start`. On Windows, `START_DEMO.cmd` bootstraps the bundled demo.
-## Evidence and limits
-- [Workflow](../server/app.ts), [database](../server/database.ts) and [local signing](../server/signing.ts).
-- [Architecture](ARCHITECTURE.md), [walkthrough](DEMO_SCRIPT.md), [validation](VALIDATION.md) and [team roles](../TEAM.md).
-- The audited synthetic flow built successfully and passed all 23 tests. Institutional identity, operational recovery and student-data handling require separate validation before a live pilot. The identity provider and records in the demo are fictional.
+# SetuTrace project guide
+
+[Hosted demo](https://setutrace-sih.vercel.app/) · [Local setup](../README.md#try-the-demo) · [Screenshot walkthrough](DEMO_SCRIPT.md)
+
+SetuTrace gives an institution a traceable way to handle student-record corrections alongside its existing ERP. Follow the walkthrough for the fictional correction and verification journey. The hosted demo uses a judge code, and the local app uses selectable demo personas.
+
+- [Architecture](ARCHITECTURE.md) explains CSV staging, source revisions, snapshot supersession, and recipient-bound disclosure.
+- [Validation history](VALIDATION.md) describes tested behavior and prototype boundaries. Run `npm run check` with Node 24.x to exercise the current checkout.
+- [Team research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification) documents the SIH submission context and supporting research. See [team attribution](../TEAM.md) for ownership.
