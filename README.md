@@ -8,15 +8,15 @@
 
 Submission prototype · React / TypeScript / Node 24 / SQLite · Synthetic data only
 
-![SetuTrace institution dashboard](docs/screenshots/submission-overview.png)
+![SatuTrace institution dashboard](docs/screenshots/submission-overview.png)
 
-**[Three-minute demo](docs/DEMO_SCRIPT.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Tests and limitations](docs/VALIDATION.md)** · **[Team research repository](https://github.com/Dharanish99/SIH_Project_Research)**
+**[Three-minute demo](docs/DEMO_SCRIPT.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Tests and limitations](docs/VALIDATION.md)** · **[Team research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification)**
 
 ## The problem we chose to solve
 
 A linked academic identity can still have a wrong enrolment record. Institutions need defensible counts, students need a correction route, and verifiers need a current answer with permission. Repeated uploads and unexplained mismatch flags do not resolve the underlying source error.
 
-SetuTrace works beside an institution's existing ERP: **import → explain → correct → approve → share**. It connects each count and disclosure to a specific source revision, preserves the reason for a correction, and withholds claims when permission or source evidence is no longer current.
+SatuTrace works beside an institution's existing ERP: **import → explain → correct → approve → share**. It connects each count and disclosure to a specific source revision, preserves the reason for a correction, and withholds claims when permission or source evidence is no longer current.
 
 This is a synthetic demonstration aligned with SIH problem code SIH26263 as interpreted by the team. Consult the separate research repository for the supplied brief, source trail and outstanding official verification.
 
@@ -34,7 +34,7 @@ npm start
 
 Open **http://127.0.0.1:4871**. On Windows, `START_DEMO.cmd` installs missing dependencies, builds and starts the app. Stop with Ctrl+C. For development use `npm run dev` and open **http://127.0.0.1:5178**.
 
-Optional settings are in [.env.example](.env.example). Local sign-in is simulated. A fresh checkout creates its fictional database and signing key under `data/`, which is ignored by Git. Hosted demo deployment boundaries are described in [deployment](docs/DEPLOYMENT.md).
+Optional settings are in [.env.example](.env.example). Local sign-in is simulated. A fresh checkout creates its fictional database and signing key under `data/`, which is ignored by Git. The hosted demo configuration is in the [Render Blueprint](render.yaml) and [Vercel configuration](vercel.json).
 
 ## What the judge can explore
 
@@ -57,7 +57,7 @@ Optional settings are in [.env.example](.env.example). Local sign-in is simulate
 - `docs/`: architecture, presenter notes, validation and screenshots.
 - `api/`, `deployment/`, `vercel.json`, `render.yaml`: hosting adapters and deployment configuration.
 
-Project research, policy analysis, source provenance, requirements and research mind maps live in the separate [SIH_Project_Research repository](https://github.com/Dharanish99/SIH_Project_Research).
+Project research, policy analysis, source provenance, requirements and research mind maps live in the separate [SatuTrace research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification).
 
 ## Stack and current limits
 
@@ -65,16 +65,7 @@ React, TypeScript, Vite, Node 24, Express, SQLite and Ed25519. `npm run check` r
 
 All records and identity providers are fictional. There is no APAAR/government API integration, official certificate issuance, production identity, compliance certification or measured field impact. Signatures establish integrity of the synthetic assertion, not the truth or legal status of an academic claim. See [validation](docs/VALIDATION.md) and [security boundaries](SECURITY.md).
 
-Run commands from the **repository root** so npm uses its single workspace lockfile:
-
-```sh
-npm ci
-npm run build
-npm start
-npm run check
-```
-
-Node 24.x is required. The API defaults to http://127.0.0.1:4871; development UI uses port 5178. The root `.env` is optional. `DATA_DIR` resolves from this workspace directory and defaults to `prototype/data/`. Local mode refuses non-loopback binding. Explicit hosted mode requires an access code, exact hosts/origins and a persistent data directory; see [deployment](../docs/DEPLOYMENT.md). `DEMO_MODE=false` refuses startup until a real identity adapter exists.
+Node 24.x is required. The API defaults to http://127.0.0.1:4871; development UI uses port 5178. The root `.env` is optional. `DATA_DIR` resolves from the repository root and defaults to `data/`. Local mode requires a loopback address. Hosted mode requires an access code, explicit hosts and origins, and an absolute data directory. `DEMO_MODE=false` refuses startup until a real identity adapter exists.
 
 | Location | Responsibility |
 |---|---|
@@ -93,4 +84,4 @@ Node 24.x is required. The API defaults to http://127.0.0.1:4871; development UI
 
 The app does not make government API requests. Fonts and icons are bundled. Source revisions and audit rows are guarded at the database layer, except the explicit operator demo reset. A machine administrator can still alter local storage. Private keys, sessions and database files must remain untracked.
 
-[Architecture](docs/ARCHITECTURE.md) · [API](../docs/API.md) · [Tests](../docs/TESTING.md) · [Security](../SECURITY.md)
+[Architecture](docs/ARCHITECTURE.md) · [API routes](server/app.ts) · [Validation](docs/VALIDATION.md) · [Security](SECURITY.md)
