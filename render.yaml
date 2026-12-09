@@ -20,7 +20,5 @@ services:
         value: 0.0.0.0
       - key: DATA_DIR
         value: /tmp/setutrace-data
-      - key: DEMO_ACCESS_CODE
-        generateValue: true
       - key: APP_ORIGINS
         sync: false

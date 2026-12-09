@@ -14,7 +14,6 @@ const runtime = createApplication({
   allowedOrigins: config.allowedOrigins,
   allowedHosts: config.allowedHosts,
   hosted: config.hosted,
-  accessCode: config.accessCode,
 });
 const dist = path.resolve("dist");
 if (existsSync(dist)) {

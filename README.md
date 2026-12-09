@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-Open [localhost:4871](http://127.0.0.1:4871). On Windows, `START_DEMO.cmd` installs missing dependencies, builds, and starts the app. For development, run `npm run dev` and open [localhost:5178](http://127.0.0.1:5178). See [.env.example](.env.example) for optional settings.
+Open [localhost:4871](http://127.0.0.1:4871). On Windows, `START_DEMO.cmd` installs missing dependencies, builds, and starts the app. For development, run `npm run dev` and open [localhost:5178](http://127.0.0.1:5178). See [.env.example](.env.example) for optional settings and [deployment](docs/DEPLOYMENT.md) for the hosted setup.
 
 ## Follow one correction
 

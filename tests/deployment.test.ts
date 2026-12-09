@@ -10,7 +10,6 @@ async function listen(server: Server) {
 test("same-origin hosting proxy carries cookies, CSRF and scoped binary export", async () => {
   const app = createApplication({
     dbPath: ":memory:",
-    accessCode: "synthetic-test-code-123",
   });
   const backend = createServer(app.app);
   const backendUrl = await listen(backend);
@@ -24,7 +23,6 @@ test("same-origin hosting proxy carries cookies, CSRF and scoped binary export",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         role: "approver",
-        accessCode: "synthetic-test-code-123",
       }),
     });
     assert.equal(login.status, 200);
