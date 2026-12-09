@@ -19,7 +19,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env) {
   const port = Number(env.PORT ?? (hosted ? "10000" : "4871"));
   if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw new Error("PORT must be an integer from 1024 to 65535.");
-  const accessCode = env.DEMO_ACCESS_CODE;
   const origins = (env.APP_ORIGINS ?? "")
     .split(",")
     .map((s) => s.trim())
@@ -29,10 +28,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env) {
     .map((s) => s.trim())
     .filter(Boolean);
   if (hosted) {
-    if (!accessCode || accessCode.length < 16)
-      throw new Error(
-        "Hosted demos require DEMO_ACCESS_CODE of at least 16 characters.",
-      );
     if (!env.DATA_DIR || !path.isAbsolute(env.DATA_DIR))
       throw new Error(
         "Hosted demos require an absolute DATA_DIR on the persistent disk.",
@@ -63,7 +58,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env) {
     host,
     port,
     hosted,
-    accessCode: hosted ? accessCode : undefined,
     allowedHosts: hosted ? hosts : undefined,
     allowedOrigins: hosted
       ? origins

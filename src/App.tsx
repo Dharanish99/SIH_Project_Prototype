@@ -375,9 +375,6 @@ function App() {
     [receipt, setReceipt] = useState<Receipt | null>(null),
     [verificationError, setVerificationError] = useState("");
 
-  const [accessGate, setAccessGate] = useState(false);
-  const [accessCode, setAccessCode] = useState("");
-  const [accessError, setAccessError] = useState("");
   const [report, setReport] = useState<Report | null>(null);
   const [reportError, setReportError] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
@@ -513,13 +510,6 @@ function App() {
         try {
           s = await api<{ session: Session }>("/session");
         } catch {
-          const capabilities = await api<{ accessCodeRequired: boolean }>(
-            "/capabilities",
-          );
-          if (capabilities.accessCodeRequired) {
-            if (active) setAccessGate(true);
-            return;
-          }
           s = await api<{ session: Session }>("/demo/session", {
             role: "operator",
             tenant: "aster",
@@ -743,60 +733,6 @@ function App() {
     await switchRole(steps[index].role, "aster");
     setView(steps[index].view);
   }
-
-  if (accessGate)
-    return (
-      <main className="startup">
-        <ShieldCheck size={44} />
-        <h1>SetuTrace judge workspace</h1>
-        <p>
-          Explore how a student's correction changes reporting and later
-          verification. All records and identities are fictional.
-        </p>
-        <form
-          className="panel"
-          onSubmit={async (event) => {
-            event.preventDefault();
-            setBusy(true);
-            setAccessError("");
-            try {
-              const result = await api<{ session: Session }>("/demo/session", {
-                role: "operator",
-                tenant: "aster",
-                accessCode,
-              });
-              csrf.current = result.session.csrf;
-              await refresh();
-              setAccessGate(false);
-              setAccessCode("");
-            } catch (error) {
-              setAccessError((error as Error).message);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <label className="field-label">
-            Judge access code
-            <input
-              type="password"
-              autoComplete="off"
-              required
-              value={accessCode}
-              onChange={(event) => setAccessCode(event.target.value)}
-            />
-          </label>
-          <button className="button primary" disabled={busy}>
-            Enter demo <ArrowRight size={16} />
-          </button>
-          {accessError && <p role="alert">{accessError}</p>}
-        </form>
-        <p className="small muted">
-          The owner shares this code privately. The hosted demo uses a shared
-          fictional dataset; reset affects other viewers.
-        </p>
-      </main>
-    );
 
   if (fatal)
     return (
@@ -2866,7 +2802,7 @@ function App() {
                 </div>
                 <a
                   className="button secondary"
-                  href="https://github.com/Dharanish99/SIH_APAAR_Student_Verification/blob/main/docs/solution-report.md"
+                  href="https://github.com/Dharanish99/SIH_Project_Research"
                   target="_blank"
                   rel="noreferrer"
                 >

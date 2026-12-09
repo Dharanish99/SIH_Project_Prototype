@@ -1,5 +1,5 @@
 import express, { type Response } from "express";
-import { randomUUID, createHash, timingSafeEqual } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
 import type { StudentRecord, ImportPreview } from "../shared/contracts.ts";
@@ -70,7 +70,6 @@ const nameMap = [
 const personaSchema = z.object({
   role: z.enum(["operator", "approver", "student", "regulator", "verifier"]),
   tenant: z.enum(["aster", "river"]).default("aster"),
-  accessCode: z.string().max(200).optional(),
   recipient: z
     .enum(["Northstar Skills", "Meridian Careers"])
     .default("Northstar Skills"),
@@ -90,20 +89,17 @@ export function createApplication(
     allowedOrigins?: string[];
     allowedHosts?: string[];
     hosted?: boolean;
-    accessCode?: string;
     requestLimit?: number;
     sessionLimit?: number;
   } = {},
 ) {
   if (
     options.hosted &&
-    (!options.accessCode ||
-      options.accessCode.length < 16 ||
-      !options.allowedHosts?.length ||
+    (!options.allowedHosts?.length ||
       !options.allowedOrigins?.length)
   )
     throw new Error(
-      "Hosted demos require access code, allowed hosts and allowed origins.",
+      "Hosted demos require allowed hosts and allowed origins.",
     );
   const now = options.now ?? Date.now;
   const dbPath = options.dbPath ?? path.resolve("data/setutrace.sqlite");
@@ -368,7 +364,7 @@ export function createApplication(
     res.json({
       mode: options.demoMode === false ? "locked" : "demo",
       apiVersion: "0.3.0",
-      accessCodeRequired: !!options.accessCode,
+      accessCodeRequired: false,
       csv: { maxRows: LIMITS.rows, maxBytes: LIMITS.csvBytes },
       sessionMinutes: LIMITS.sessionTtlMs / 60000,
       provider: "synthetic fixtures",
@@ -390,24 +386,6 @@ export function createApplication(
       .map((v) => v.trim())
       .find((v) => v.startsWith("setutrace_demo="))
       ?.split("=")[1];
-    const prior = priorToken
-      ? db
-          .prepare("SELECT expires FROM sessions WHERE token_hash=?")
-          .get(hash(priorToken))
-      : undefined;
-    if (
-      options.accessCode &&
-      !(prior && Number(prior.expires) > now()) &&
-      !timingSafeEqual(
-        Buffer.from(hash(p.accessCode ?? "")),
-        Buffer.from(hash(options.accessCode)),
-      )
-    )
-      throw new Fault(
-        403,
-        "Enter the judge access code supplied by the demo owner.",
-        "DEMO_ACCESS_REQUIRED",
-      );
     if (priorToken)
       db.prepare("DELETE FROM sessions WHERE token_hash=?").run(
         hash(priorToken),

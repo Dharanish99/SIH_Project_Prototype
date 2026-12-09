@@ -572,7 +572,7 @@ test("stale correction can be renewed without deleting case history", () =>
     );
   }));
 
-test("hosted access code guards persona creation and allows secure role switching", () =>
+test("hosted synthetic demo opens without a code and allows secure role switching", () =>
   fixture(
     async (h) => {
       const request = async (body: unknown, cookie?: string) =>
@@ -584,14 +584,7 @@ test("hosted access code guards persona creation and allows secure role switchin
           },
           body: JSON.stringify(body),
         });
-      assert.equal(
-        (await request({ role: "operator", accessCode: "wrong" })).status,
-        403,
-      );
-      const login = await request({
-        role: "operator",
-        accessCode: "synthetic-test-code-123",
-      });
+      const login = await request({ role: "operator" });
       assert.equal(login.status, 200);
       const cookie = login.headers.get("set-cookie")!;
       assert.match(cookie, /HttpOnly/i);
@@ -604,7 +597,6 @@ test("hosted access code guards persona creation and allows secure role switchin
     },
     {
       hosted: true,
-      accessCode: "synthetic-test-code-123",
       allowedHosts: ["127.0.0.1"],
       allowedOrigins: ["https://demo.example"],
     },
