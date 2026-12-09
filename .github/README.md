@@ -4,4 +4,4 @@
 
 ## Repository collaboration
 
-CI repeats application build/tests/formatting and research integrity checks. Research issue templates retain the original assignment workflow. The current submission consolidation targets main at the owner's request. Human ownership and source provenance are documented in [TEAM.md](../TEAM.md).
+The [application workflow](workflows/ci.yml) runs `npm ci` and `npm run check` on Linux and Windows. The [research repository](https://github.com/Dharanish99/SIH_APAAR_Student_Verification) runs its own integrity checks. See [TEAM.md](../TEAM.md) for ownership and source provenance.
