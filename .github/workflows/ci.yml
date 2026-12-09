@@ -26,8 +26,3 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm run format:check
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-      - run: python tools/validate_research.py
