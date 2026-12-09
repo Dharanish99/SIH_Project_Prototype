@@ -2802,7 +2802,7 @@ function App() {
                 </div>
                 <a
                   className="button secondary"
-                  href="https://github.com/Dharanish99/SIH_Project_Research"
+                  href="https://github.com/Dharanish99/SIH_APAAR_Student_Verification"
                   target="_blank"
                   rel="noreferrer"
                 >

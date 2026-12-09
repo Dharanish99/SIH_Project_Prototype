@@ -1,6 +1,6 @@
 # Team and contribution provenance
 
-SetuTrace grew from six connected research workstreams. **Kanishkar B is the human team lead.** The ownership record remains in [https://github.com/Dharanish99/SIH_Project_Research/blob/main/team.json](https://github.com/Dharanish99/SIH_Project_Research/blob/main/team.json).
+SetuTrace grew from six connected research workstreams. **Kanishkar B is the human team lead.** The ownership record remains in [the research repository team record](https://github.com/Dharanish99/SIH_APAAR_Student_Verification/blob/main/team.json).
 
 | Member | Preserved contribution and research | Design connection |
 |---|---|---|
